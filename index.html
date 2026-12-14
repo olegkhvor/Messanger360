@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>LAN Messenger</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="/simplepeer.min.js"></script>
+</head>
+<body>
+
+  <div id="login-overlay">
+    <div class="login-box">
+      <h2>Как вас зовут?</h2>
+      <input type="text" id="name-input" placeholder="Введите имя..." maxlength="15" autocomplete="off" />
+      <button id="login-btn">Войти в чат</button>
+    </div>
+  </div>
+
+  <div id="app" style="display: none; height: 100%; flex-direction: column;">
+    <header class="header">
+      <div class="header-top">
+        <div>Вы: <b id="my-id">...</b></div>
+        <div>В сети: <b id="peers">никого</b></div>
+        <button id="theme-toggle" title="Сменить тему">🌙</button>
+      </div>
+      <div class="peer-controls">
+        <div class="select-wrapper">
+          <select id="target-peer">
+            <option value="general">🌍 Общий чат</option>
+          </select>
+          <div id="total-unread-badge" class="unread-badge"></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="messages"></div>
+
+    <div class="input-area">
+      <div class="input-row">
+        <input type="text" id="text-input" placeholder="Сообщение..." />
+        <button id="send-text" style="padding: 12px 16px;">➤</button>
+      </div>
+      <div class="tools-row">
+        <input type="file" id="file-input" accept="image/*,video/*,audio/*" />
+        <label for="file-input" class="file-label">📎 Файл</label>
+
+        <button id="record-btn" class="secondary">🎤 Запись</button>
+        <span id="record-status"></span>
+
+        <button id="audio-call-btn" class="secondary">📞 Аудио</button>
+        <button id="video-call-btn" class="secondary">📹 Видео</button>
+        <button id="screen-share-btn" class="secondary">🖥️ Экран</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="video-container">
+    <div class="video-wrapper">
+      <video id="remote-video" autoplay playsinline></video>
+      <video id="local-video" autoplay muted playsinline></video>
+    </div>
+    <div class="call-controls">
+      <button id="end-video-btn" class="danger">Завершить</button>
+    </div>
+  </div>
+
+  <div id="audio-container">
+    <div class="audio-info">
+      <div class="pulse-ring">📞</div>
+      <h2>Аудиозвонок</h2>
+    </div>
+    <div class="call-controls">
+      <button id="end-audio-btn" class="danger">Завершить</button>
+    </div>
+  </div>
+
+  <audio id="remote-audio" autoplay></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

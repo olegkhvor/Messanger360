@@ -1,0 +1,14 @@
+{
+  "name": "lan-messenger",
+  "version": "1.0.0",
+  "description": "LAN messenger on WebRTC (text, files, voice)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "selfsigned": "^5.5.0",
+    "ws": "^8.18.0"
+  }
+}
